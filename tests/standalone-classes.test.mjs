@@ -1,3 +1,4 @@
+import { rebirthStatPoints, statLimit } from "../ro-survivors-frontend-2026-12-02/standalone-rebirth.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -62,7 +63,7 @@ function fixture({ standalone = true } = {}) {
     },
     IL: () => false, RL: () => true,
     PE: () => assert.fail("valid fixture talents must not be reset"),
-    _r: () => 1, zi: () => assert.fail("valid fixture stats must not be reset"),
+    _r: () => 1, rebirthPoints$: rebirthStatPoints, statLimit$: statLimit, zi: () => assert.fail("valid fixture stats must not be reset"),
     io: (character) => writes.push(structuredClone(character)), Ah: () => null,
     YI() {}, hB() {}, SI() {}, wa: () => ({}), z_() {}, $o: (n) => n, hk: (n) => n,
     pt: {},
