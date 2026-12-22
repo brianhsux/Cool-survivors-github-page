@@ -6,6 +6,9 @@ import {
 } from "../standalone-geffen-dungeon.js";
 import { ANT_HELL_MONSTERS, ANT_HELL_TEXT } from "../standalone-ant-hell.js";
 import { XMAS_MONSTERS, XMAS_TRANSLATIONS, XMAS_GEAR_DROPS } from "../standalone-xmas.js";
+import {
+  SHADOW_PRONTERA_MONSTERS, SHADOW_PRONTERA_TRANSLATIONS, SHADOW_PRONTERA_GEAR_DROPS,
+} from "../standalone-shadow-prontera.js";
 
 export const builtins = [
   {
@@ -29,4 +32,6 @@ export const builtins = [
   { id: "ant-hell", apiVersion: 1, monsters: ANT_HELL_MONSTERS, translations: ANT_HELL_TEXT },
   // Snow Festival (Lutie Field): monsters, their tier 4 (Biolab) gear drops, texts and zh-TW names.
   { id: "snow-festival", apiVersion: 1, monsters: XMAS_MONSTERS, translations: XMAS_TRANSLATIONS, gearDrops: XMAS_GEAR_DROPS },
+  // 轉生關卡：暗影普隆德拉原野。
+  { id: "shadow-prontera", apiVersion: 1, monsters: SHADOW_PRONTERA_MONSTERS, translations: SHADOW_PRONTERA_TRANSLATIONS, gearDrops: SHADOW_PRONTERA_GEAR_DROPS },
 ];

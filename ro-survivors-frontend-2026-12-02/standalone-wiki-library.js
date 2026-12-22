@@ -140,7 +140,7 @@ export function createWikiLibrary(data) {
   function mapCard(s,indexing) {
     const supportsParty = PARTY_STAGES.includes(s.id), supportsQuick = QUICK_PARTY_STAGES.includes(s.id);
     const modes = [single, supportsParty && party, supportsQuick && quick].filter(Boolean);
-    const requirements = [s.previous && mob(s.previous.mvp.id).name,s.gsMin && "GS "+s.gsMin,s.jobLvMin && "Job Lv "+s.jobLvMin].filter(Boolean);
+    const requirements = [s.previous && mob(s.previous.mvp.id).name,s.gsMin && "GS "+s.gsMin,s.jobLvMin && "Job Lv "+s.jobLvMin,s.rebirthMin && t(`轉生 ${s.rebirthMin} 次`,`Rebirth ${s.rebirthMin}`)].filter(Boolean);
     const label = s.storyOnly ? story : t("一般","Normal");
     return `<article class="wk-map" data-wk-key="${s.id}" data-wk-entry="${s.name}" data-tier="${s.tier}" data-party="${supportsParty}" data-quick="${supportsQuick}" data-season="${!!s.season}">
       <div class="wk-map-cover" style="--art:url('${art(s.id)}')">
