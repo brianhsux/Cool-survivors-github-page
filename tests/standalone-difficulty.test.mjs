@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import * as ngPlus from "../ro-survivors-frontend-2026-12-02/standalone-ng-plus.js";
 
 const main = readFileSync(new URL("../ro-survivors-frontend-2026-12-02/build/main-B5fPZH1M.js", import.meta.url), "utf8");
 
@@ -14,7 +15,8 @@ function extract(source, start, end) {
 
 // Run the shipped start of setDifficulty, which sets the monster HP and damage
 // multipliers, with the difficulty sanitizer reduced to a copy.
-const context = { Sn: difficulty => ({ ...difficulty }) };
+const context = { Sn: difficulty => ({ ...difficulty }), We: [{ id: "geffen", map: "geffen" }],
+  ngStage$: ngPlus.ngStage, ngHp$: ngPlus.ngHp, ngDamage$: ngPlus.ngDamage };
 vm.createContext(context);
 vm.runInContext(extract(main, "const _2=", ",SN=") + ";", context);
 vm.runInContext("function mobScale(e){" +
@@ -60,4 +62,12 @@ test("runs without an Easy/Normal choice keep full monsters", () => {
     close(full.hp, 1);
     close(full.damage, 1);
   }
+});
+
+test("a cycle multiplies the Normal scale on expedition stages only", () => {
+  const cycle = scale({ ...defaults, easy: 0, ng: 6 }, { stageId: "geffen" });
+  close(cycle.hp, .7 * 2);
+  close(cycle.damage, .7 * 1.4);
+  close(scale({ ...defaults, easy: 0, ng: 6 }, { stageId: "ant_nest" }).hp, .7);
+  close(scale({ ...defaults, easy: 1, ng: 6 }, { stageId: "geffen" }).hp, .5);
 });

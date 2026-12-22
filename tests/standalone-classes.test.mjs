@@ -68,6 +68,7 @@ function fixture({ standalone = true } = {}) {
     YI() {}, hB() {}, SI() {}, wa: () => ({}), z_() {}, $o: (n) => n, hk: (n) => n,
     pt: {},
     W: null, Ht: null, Js: false, Ot: null, We: [],
+    ngLevel$: () => 1,
     td() {}, Wf() {}, Tw() {}, bT() {}, ID: () => null, DC() {},
     // These settle wins; the death-only Revive offer is covered in standalone-revive-perk.test.mjs.
     standaloneReviveOffer: () => false,

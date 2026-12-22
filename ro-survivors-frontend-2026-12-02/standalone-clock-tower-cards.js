@@ -4,6 +4,8 @@ export const PUNK = Object.freeze({ speed: .20, duration: 2, cooldown: 6 });
 export const CLOCK = Object.freeze({ threshold: .20, reduction: .40, cooldown: 8 });
 export const TIMEHOLDER = Object.freeze({ radius: 160, duration: 1.5, cooldown: 10 });
 
+const percent = value => `${Math.round(value * 1000) / 10}%`;
+
 // Both the equipment preview and the combat loadout use the full job line.
 export function applyRidewordBonus(stats, jobs) {
   const copies = stats.ext.rideword;
@@ -15,56 +17,56 @@ export function applyRidewordBonus(stats, jobs) {
 
 export function registerClockTowerCards(define, { int, vit, flee, cast, extra, text }) {
   define(4313, "punk", "garment", [
-    flee(.03), extra("punkSpeed", () => text(
-      "Al esquivar, velocidad de movimiento +20% durante 2 s. Recarga de 6 s.",
-      "Dodging grants 20% movement speed for 2s. 6s cooldown.",
-      "成功迴避時，移動速度 +20%，持續 2 秒。冷卻 6 秒。",
-      "Ao esquivar, velocidade de movimento +20% por 2 s. Recarga de 6 s.",
-      "回避時、2秒間移動速度+20%。再使用まで6秒。"
+    flee(.03), extra("punkSpeed", amount => text(
+      `Al esquivar, velocidad de movimiento +${percent(amount)} durante 2 s. Recarga de 6 s.`,
+      `Dodging grants ${percent(amount)} movement speed for 2s. 6s cooldown.`,
+      `成功迴避時，移動速度 +${percent(amount)}，持續 2 秒。冷卻 6 秒。`,
+      `Ao esquivar, velocidade de movimento +${percent(amount)} por 2 s. Recarga de 6 s.`,
+      `回避時、2秒間移動速度+${percent(amount)}。再使用まで6秒。`
     ))(PUNK.speed),
   ]);
   define(4185, "rideword", "headgear", [
-    int(2), extra("rideword", () => text(
-      "Clases de Acólito: INT +1 y armadura +1 adicionales.",
-      "Acolyte classes gain an extra 1 INT and 1 Armor.",
-      "服事系額外獲得 INT +1、護甲 +1。",
-      "Classes de Noviço recebem mais 1 INT e 1 de armadura.",
-      "アコライト系はさらにINT+1、装甲+1。"
+    int(2), extra("rideword", amount => text(
+      `Clases de Acólito: INT +${amount} y armadura +${amount} adicionales.`,
+      `Acolyte classes gain an extra ${amount} INT and ${amount} Armor.`,
+      `服事系額外獲得 INT +${amount}、護甲 +${amount}。`,
+      `Classes de Noviço recebem mais ${amount} INT e ${amount} de armadura.`,
+      `アコライト系はさらにINT+${amount}、装甲+${amount}。`
     ))(1),
   ]);
   define(4299, "clock", "armor", [
-    extra("clockGuard", () => text(
-      "Si un golpe costaría al menos el 20% de tus PS máximos, reduce su daño un 40%. No afecta al daño puro. Recarga de 8 s.",
-      "Reduces hits worth at least 20% of max HP by 40% after shields. Excludes pure damage. 8s cooldown.",
-      "防禦與護盾結算後，單次傷害達最大 HP 的 20% 時，該次減傷 40%。受減傷上限限制，無視防禦的傷害除外。冷卻 8 秒。",
-      "Reduz em 40% golpes de pelo menos 20% do HP máximo após escudos. Não afeta dano puro. Recarga de 8 s.",
-      "防御とシールドの適用後、最大HPの20%以上を失う攻撃のダメージを40%軽減。防御無視攻撃を除く。再使用まで8秒。"
+    extra("clockGuard", amount => text(
+      `Si un golpe costaría al menos el 20% de tus PS máximos, reduce su daño un ${percent(amount)}. No afecta al daño puro. Recarga de 8 s.`,
+      `Reduces hits worth at least 20% of max HP by ${percent(amount)} after shields. Excludes pure damage. 8s cooldown.`,
+      `防禦與護盾結算後，單次傷害達最大 HP 的 20% 時，該次減傷 ${percent(amount)}。受減傷上限限制，無視防禦的傷害除外。冷卻 8 秒。`,
+      `Reduz em ${percent(amount)} golpes de pelo menos 20% do HP máximo após escudos. Não afeta dano puro. Recarga de 8 s.`,
+      `防御とシールドの適用後、最大HPの20%以上を失う攻撃のダメージを${percent(amount)}軽減。防御無視攻撃を除く。再使用まで8秒。`
     ))(CLOCK.reduction),
   ]);
   define(4244, "alarm", "shoes", [
-    vit(1), extra("alarmHp", () => text("+5% de PS máximos", "Max HP +5%", "最大 HP +5%", "HP máximo +5%", "最大HP+5%"))(.05),
+    vit(1), extra("alarmHp", amount => text(`+${percent(amount)} de PS máximos`, `Max HP +${percent(amount)}`, `最大 HP +${percent(amount)}`, `HP máximo +${percent(amount)}`, `最大HP+${percent(amount)}`))(.05),
   ]);
   define(4251, "elder", "weapon", [
-    extra("magicBossDamage", () => text(
-      "Daño mágico a minijefes y MVP +15%.", "Magic damage to minibosses and MVPs +15%.",
-      "對小王與 MVP 的魔法傷害 +15%。", "Dano mágico contra minichefes e MVPs +15%.", "中ボスとMVPへの魔法ダメージ+15%。"
+    extra("magicBossDamage", amount => text(
+      `Daño mágico a minijefes y MVP +${percent(amount)}.`, `Magic damage to minibosses and MVPs +${percent(amount)}.`,
+      `對小王與 MVP 的魔法傷害 +${percent(amount)}。`, `Dano mágico contra minichefes e MVPs +${percent(amount)}.`, `中ボスとMVPへの魔法ダメージ+${percent(amount)}。`
     ))(.15),
   ]);
   define(4626, "angry_clock", "weapon", [
-    extra("physicalMobDamage", () => text(
-      "Daño físico a enemigos normales y de élite +15%.", "Physical damage to normal and elite monsters +15%.",
-      "對一般怪物及菁英怪物的物理傷害 +15%。小王與 MVP 除外。", "Dano físico contra monstros normais e de elite +15%.",
-      "一般・エリートモンスターへの物理ダメージ+15%。ボスを除く。"
+    extra("physicalMobDamage", amount => text(
+      `Daño físico a enemigos normales y de élite +${percent(amount)}.`, `Physical damage to normal and elite monsters +${percent(amount)}.`,
+      `對一般怪物及菁英怪物的物理傷害 +${percent(amount)}。小王與 MVP 除外。`, `Dano físico contra monstros normais e de elite +${percent(amount)}.`,
+      `一般・エリートモンスターへの物理ダメージ+${percent(amount)}。ボスを除く。`
     ))(.15),
   ]);
   define(4229, "c_tower_manager", "headgear", [int(3), cast(.05)]);
   define(4625, "timeholder", "weapon", [
-    extra("timeholderMatk", () => text(
-      "MATK +15%.\n<strong>Al atacar a un enemigo con magia</strong>, detienes a los monstruos normales y de élite cercanos durante 1,5 s.\nRecarga de 10 s.",
-      "MATK +15%.\n<strong>When you attack an enemy with magic</strong>, nearby normal and elite monsters stop for 1.5 seconds.\n10-second cooldown.",
-      "MATK +15%。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的一般及菁英怪物暫停 1.5 秒。\n冷卻時間 10 秒。",
-      "MATK +15%.\n<strong>Ao atacar um inimigo com magia</strong>, você paralisa os monstros normais e de elite próximos por 1,5 s.\nRecarga de 10 s.",
-      "MATK +15%。\n<strong>魔法で敵を攻撃した時</strong>、付近の一般・エリートモンスターを1.5秒間停止させる。\n再使用まで10秒。"
+    extra("timeholderMatk", amount => text(
+      `MATK +${percent(amount)}.\n<strong>Al atacar a un enemigo con magia</strong>, detienes a los monstruos normales y de élite cercanos durante 1,5 s.\nRecarga de 10 s.`,
+      `MATK +${percent(amount)}.\n<strong>When you attack an enemy with magic</strong>, nearby normal and elite monsters stop for 1.5 seconds.\n10-second cooldown.`,
+      `MATK +${percent(amount)}。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的一般及菁英怪物暫停 1.5 秒。\n冷卻時間 10 秒。`,
+      `MATK +${percent(amount)}.\n<strong>Ao atacar um inimigo com magia</strong>, você paralisa os monstros normais e de elite próximos por 1,5 s.\nRecarga de 10 s.`,
+      `MATK +${percent(amount)}。\n<strong>魔法で敵を攻撃した時</strong>、付近の一般・エリートモンスターを1.5秒間停止させる。\n再使用まで10秒。`
     ))(.15),
   ]);
 }

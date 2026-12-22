@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
+import * as ngPlus from "../ro-survivors-frontend-2026-12-02/standalone-ng-plus.js";
 import {partyFestivalState,syncPartyFestivalBalls} from "../ro-survivors-frontend-2026-12-02/standalone-party-combat.js";
 import {validateBattleData} from "../ro-survivors-frontend-2026-12-02/standalone-party-protocol.js";
 
@@ -12,6 +13,7 @@ function extract(start,end){
   assert.ok(to>from);return main.slice(from,to);
 }
 const native=vm.createContext({
+  ngExp$:ngPlus.ngExp,
   H:{play(){},music(){}},ns:{kill:[]},
   checkpointImportantRun(game){game.checkpoint=Array.from(game.runBalls);},
   sR:{dancing_dragon:0,rice_cake_boy:0,spring_rabbit:0,bacsojin:1,dark_snake_lord:2},
