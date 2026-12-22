@@ -72,7 +72,7 @@ test("the Snow Festival keeps the Lantern Festival's seasonal rules and boss sch
   // Snow Festival bosses stay out of the Ms008 arena for now.
   assert.match(data, /t!=="goblin_king_t"&&!XMAS_BOSS_IDS\.includes\(t\)&&/);
   // Later stages are appended after it: saved stage indices stay stable.
-  assert.match(main, /\},\{\.\.\.XMAS_STAGE_ENTRY,\.\.\.sn\(XMAS_STAGE\)\},\n\{\.\.\.SHADOW_PRONTERA_ENTRY,after:BIOLAB_ID,\.\.\.sn\(SHADOW_PRONTERA_ID\)\}\];/);
+  assert.match(main, /\},\{\.\.\.XMAS_STAGE_ENTRY,\.\.\.sn\(XMAS_STAGE\)\},\n\{\.\.\.SHADOW_PRONTERA_ENTRY,after:BIOLAB_ID,\.\.\.sn\(SHADOW_PRONTERA_ID\)\},/);
   // The wiki lists each festival's ball cards under its own stage: the Lantern Festival's balls and the Christmas balls.
   assert.match(main, /for\(const o of s\.id==="louyang"\?Xl:s\.id===XMAS_STAGE\?XMAS_BALL_IDS:\[\]\)for\(const i of oR\[o\]\)/);
 });

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import * as ng from "../ro-survivors-frontend-2026-12-02/standalone-ng-plus.js";
 
-const { NG_PLUS, ngLevel, ngUnlocked, ngStage, ngHp, ngDamage, ngExp, ngLoot, ngBest, ngReward, recordNgClear, bonusStatPoints, ngCardChance, ngCardId, ngCardBase, registerNgCards } = ng;
+const { NG_PLUS, ngLevel, ngUnlocked, ngStage, ngHp, ngDamage, ngExp, ngLoot, ngBest, ngReward, recordNgClear, bonusStatPoints, ngCardPower, ngCardId, ngCardBase, ngCardLevel, ngCardPlus, ngCardSuffix, cardFusion, fuseCard, registerNgCards } = ng;
 const main = readFileSync(new URL("../ro-survivors-frontend-2026-12-02/build/main-B5fPZH1M.js", import.meta.url), "utf8");
 const stage = { id: "geffen", map: "geffen_field", tier: 3 };
 
@@ -27,7 +27,7 @@ test("cycle 1 is the original stage; bad values and easy mode fall back to it", 
   assert.equal(ngLevel({ ng: 5, easy: 1 }), 1);
   for (const f of [ngHp, ngDamage, ngExp, ngLoot]) assert.equal(f({}), 1);
   assert.deepEqual([ngHp, ngDamage, ngExp, ngLoot].map(f => +f({ ng: 6 }).toFixed(2)), [2, 1.4, 2.5, 1.75]);
-  assert.deepEqual([1, 2, 6].map(n => ngCardChance({ ng: n })), [0, .2, 1]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(ngCardPower), [1, 1.5, 1.65, 1.8, 1.95, 2.1]);
 });
 
 test("each cycle pays once per stage and cannot be skipped", () => {
@@ -43,18 +43,71 @@ test("each cycle pays once per stage and cannot be skipped", () => {
   assert.equal(bonusStatPoints(hero), 5 * 75 + 4);
 });
 
-test("upgraded cards have 1.5x effects, keep their drawbacks and stay out of card lists", () => {
+test("cards get stronger with every cycle, keep their drawbacks and stay out of card lists", () => {
   const bonus = (key, value) => ({ apply: (s, n) => { s[key] = (s[key] ?? 0) + value * n; }, text: n => String(value * n), group: { id: 1, value } });
   const cards = { 4047: { id: 4047, compound: "armor", bonuses: [bonus("flee", .12), bonus("regen", -.5)] } };
   registerNgCards(cards, [4047, 4047]);
-  const up = cards[ngCardId(4047)], stats = {};
-  for (const b of up.bonuses) b.apply(stats, 1);
-  assert.ok(Math.abs(stats.flee - .18) < 1e-9);
-  assert.equal(stats.regen, -.5);
-  assert.equal(up.compound, "armor");
+  const flee = [1, 2, 3, 4, 5, 6].map(cycle => {
+    const id = ngCardId(4047, cycle), stats = {};
+    for (const b of cards[id].bonuses) b.apply(stats, 1);
+    assert.equal(stats.regen, -.5);
+    assert.equal(cards[id].compound, "armor");
+    assert.deepEqual([ngCardBase(id), ngCardLevel(id)], [4047, cycle]);
+    return +stats.flee.toFixed(3);
+  });
+  assert.deepEqual(flee, [.12, .18, .198, .216, .234, .252]);
   assert.deepEqual(Object.keys(cards), ["4047"]);
-  assert.equal(ngCardBase(ngCardId(4047)), 4047);
-  assert.equal(ngCardBase(4047), 4047);
+  // 分級前拿到的 ★ 沿用同一個 ID 與數值。
+  assert.equal(ngCardId(4047, 2), 1004047);
+  assert.equal(ngCardId(ngCardId(4047, 5), 3), ngCardId(4047, 3));
+});
+
+test("whole-number stats still grow every cycle and resistances stop at 100%", () => {
+  const card = (id, apply, value) => ({ id, bonuses: [{ apply, text: String, group: { id: 1, value } }] });
+  const cards = {
+    1: card(1, (s, n) => { s.str += Math.round(2 * n); }, 2),
+    2: card(2, (s, n) => { s.ext.silenceResist = (s.ext.silenceResist ?? 0) + .5 * n; }, .5),
+  };
+  registerNgCards(cards, [1, 2]);
+  const at = (id, cycle) => {
+    const stats = { str: 0, ext: {} };
+    cards[ngCardId(id, cycle)].bonuses[0].apply(stats, 1);
+    return id === 1 ? stats.str : stats.ext.silenceResist;
+  };
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(n => at(1, n)), [2, 3, 4, 5, 6, 7]);
+  assert.equal(at(2, 2), .75);
+  assert.equal(at(2, 6), 1);
+});
+
+test("six copies fuse to +1, then six more per step up to +3, for 2x, 3x and 4x", () => {
+  const make = (apply, value) => ({ apply, text: String, group: { id: 1, value } });
+  const cards = { 7: { id: 7, bonuses: [make((s, n) => { s.dmg = (s.dmg ?? 0) + .1 * n; }, .1), make((s, n) => { s.str += Math.round(2 * n); }, 2), make((s, n) => { s.ext.mayaCounter = .1 * n; }, .1)] } };
+  registerNgCards(cards, [7]);
+  const read = id => { const s = { str: 0, ext: {} }; for (const b of cards[id].bonuses) b.apply(s, 1); return [s.dmg, s.str, s.ext.mayaCounter].map(n => +n.toFixed(3)); };
+  assert.deepEqual([0, 1, 2, 3].map(p => read(ngCardId(7, 1, p))), [[.1, 2, .1], [.2, 4, .2], [.3, 6, .3], [.4, 8, .4]]);
+  assert.deepEqual([0, 1, 2, 3].map(p => read(ngCardId(7, 6, p))), [[.21, 7, .21], [.42, 14, .42], [.63, 21, .5], [.84, 28, .5]]);
+
+  const star = ngCardId(7, 3), owned = { 7: 9, [star]: 19 };
+  let id = star;
+  for (const plus of [1, 2, 3]) {
+    id = fuseCard(cards, owned, id);
+    assert.deepEqual([ngCardBase(id), ngCardLevel(id), ngCardPlus(id)], [7, 3, plus]);
+    assert.deepEqual(owned, { 7: 9, [star]: 19 - 6 * plus, [id]: 1 });
+  }
+  assert.equal(ngCardSuffix(id), " ★3 +3");
+  assert.equal(ngCardSuffix(ngCardId(7, 1, 1)), " +1");
+  assert.equal(ngCardSuffix(7), "");
+  assert.equal(cardFusion(cards, owned, id), null);
+
+  // 不足 6 張、星數不同或沒有該卡時不動庫存。
+  const few = { [star]: 5, [ngCardId(7, 4)]: 6 };
+  assert.equal(fuseCard(cards, few, star), null);
+  assert.equal(fuseCard(cards, few, ngCardId(7, 4, 1)), null);
+  assert.deepEqual(few, { [star]: 5, [ngCardId(7, 4)]: 6 });
+  const exact = { 7: 6 };
+  assert.equal(fuseCard(cards, exact, 7), ngCardId(7, 1, 1));
+  assert.deepEqual(exact, { [ngCardId(7, 1, 1)]: 1 });
+  assert.equal(cardFusion({ 8: { id: 8, bonuses: [] } }, { 8: 9 }, 8), null);
 });
 
 test("season, story and missing stages have no cycles", () => {

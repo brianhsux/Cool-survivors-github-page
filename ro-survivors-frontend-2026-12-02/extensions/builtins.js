@@ -9,6 +9,7 @@ import { XMAS_MONSTERS, XMAS_TRANSLATIONS, XMAS_GEAR_DROPS } from "../standalone
 import {
   SHADOW_PRONTERA_MONSTERS, SHADOW_PRONTERA_TRANSLATIONS, SHADOW_PRONTERA_GEAR_DROPS,
 } from "../standalone-shadow-prontera.js";
+import { QUEEN_NEST_MONSTERS, QUEEN_NEST_TRANSLATIONS, QUEEN_NEST_GEAR_DROPS } from "../standalone-queen-nest.js";
 
 export const builtins = [
   {
@@ -34,4 +35,6 @@ export const builtins = [
   { id: "snow-festival", apiVersion: 1, monsters: XMAS_MONSTERS, translations: XMAS_TRANSLATIONS, gearDrops: XMAS_GEAR_DROPS },
   // 轉生關卡：暗影普隆德拉原野。
   { id: "shadow-prontera", apiVersion: 1, monsters: SHADOW_PRONTERA_MONSTERS, translations: SHADOW_PRONTERA_TRANSLATIONS, gearDrops: SHADOW_PRONTERA_GEAR_DROPS },
+  // 轉生關卡：蟻后巢穴。
+  { id: "queen-nest", apiVersion: 1, monsters: QUEEN_NEST_MONSTERS, translations: QUEEN_NEST_TRANSLATIONS, gearDrops: QUEEN_NEST_GEAR_DROPS },
 ];

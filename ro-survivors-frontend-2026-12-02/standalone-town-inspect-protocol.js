@@ -24,7 +24,7 @@ function gear(value) {
   if (!record(value) || !INSPECT_SLOTS.includes(value.slot)) return null;
   const itemId = int(value.itemId, 1, 9999999);
   if (!itemId || (value.cards !== undefined && !Array.isArray(value.cards)) || (value.cards?.length ?? 0) > 4) return null;
-  const cards = (value.cards ?? []).map(card => int(card, 1, 9999999) ?? null);
+  const cards = (value.cards ?? []).map(card => int(card, 1, 99999999) ?? null);
   const affixes = Array.isArray(value.affixes) ? value.affixes.slice(0, 8).map(affix).filter(Boolean) : undefined;
   const item = {slot:value.slot, itemId, cards};
   for (const [key, max] of [["quality", 9], ["refine", 10], ["ilvl", 99], ["tier", 99]]) {
