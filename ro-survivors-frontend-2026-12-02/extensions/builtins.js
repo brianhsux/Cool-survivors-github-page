@@ -10,6 +10,7 @@ import {
   SHADOW_PRONTERA_MONSTERS, SHADOW_PRONTERA_TRANSLATIONS, SHADOW_PRONTERA_GEAR_DROPS,
 } from "../standalone-shadow-prontera.js";
 import { QUEEN_NEST_MONSTERS, QUEEN_NEST_TRANSLATIONS, QUEEN_NEST_GEAR_DROPS } from "../standalone-queen-nest.js";
+import { DOJO_MONSTERS, DOJO_TRANSLATIONS, DOJO_GEAR_DROPS } from "../standalone-dojo.js";
 
 export const builtins = [
   {
@@ -37,4 +38,6 @@ export const builtins = [
   { id: "shadow-prontera", apiVersion: 1, monsters: SHADOW_PRONTERA_MONSTERS, translations: SHADOW_PRONTERA_TRANSLATIONS, gearDrops: SHADOW_PRONTERA_GEAR_DROPS },
   // 轉生關卡：蟻后巢穴。
   { id: "queen-nest", apiVersion: 1, monsters: QUEEN_NEST_MONSTERS, translations: QUEEN_NEST_TRANSLATIONS, gearDrops: QUEEN_NEST_GEAR_DROPS },
+  // 轉生關卡：武陵道院。
+  { id: "wuling-dojo", apiVersion: 1, monsters: DOJO_MONSTERS, translations: DOJO_TRANSLATIONS, gearDrops: DOJO_GEAR_DROPS },
 ];

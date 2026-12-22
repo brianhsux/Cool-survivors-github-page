@@ -16,7 +16,7 @@ const byId = new Map(monsters.map(mob => [mob.id, mob]));
 test("the lair opens after two rebirths and the shadow fields", () => {
   assert.equal(stageRebirthOk({ rebirths: 1 }, entry), false);
   assert.equal(stageRebirthOk({ rebirths: 2 }, entry), true);
-  assert.ok(main.includes("{...QUEEN_NEST_ENTRY,after:SHADOW_PRONTERA_ID,...sn(QUEEN_NEST_ID)}];"));
+  assert.ok(main.includes("{...QUEEN_NEST_ENTRY,after:SHADOW_PRONTERA_ID,...sn(QUEEN_NEST_ID)},"));
   assert.ok(!PARTY_STAGES.includes(ID));
 });
 
