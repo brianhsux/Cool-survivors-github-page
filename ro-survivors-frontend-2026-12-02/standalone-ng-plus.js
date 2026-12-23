@@ -26,8 +26,9 @@ export const NG_PLUS = Object.freeze({
 // 合成：同名、同星數的卡片。每升一級多用 6 張 +0 的同款卡，+1／+2／+3 為 2／3／4 倍。
 export const CARD_FUSE = Object.freeze({ cost: 6, max: 3 });
 
-// 復活卡：復活次數等於星數（★6 為 6 次），合成不加次數，每 +1 改加 10% 最大 HP。
+// 復活卡：復活次數等於星數（★6 為 6 次），每 +1 再加 2 次復活與 10% 最大 HP。
 // 不設每局上限：多張卡片、天賦與道具的次數直接相加。
+const REVIVE_PLUS = 2;
 const REVIVE_HP = .1;
 
 const clamp = value => {
@@ -137,7 +138,7 @@ function strongerBonus(bonus, ng, plus, maxHp) {
     if (probe.ext[key] > 0) cardPower = Math.min(cardPower, cap / probe.ext[key]);
   }
   if (probe.revives > 0) {
-    const revive = powered(bonus, ng);
+    const revive = powered(bonus, ng + REVIVE_PLUS * plus / probe.revives);
     return plus ? [revive, maxHp(Number((REVIVE_HP * plus).toFixed(2)))] : [revive];
   }
   const power = bonus.group?.value < 0 || probe.ext.extraDamageTaken ? 1 : cardPower;
