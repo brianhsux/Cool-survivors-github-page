@@ -29,7 +29,7 @@ export function registerPyramidGearDrops(table) {
 // The laboratory story and regular expedition share the same narrow corridors.
 export function usesSweptMovement(game) {
   const map = game.script?.map;
-  return game.stageId === "pyramid" || map === "lhz_dun01" || map === "lhz_dun01_arena";
+  return map === "pyramid" || game.stageId === "pyramid" || map === "lhz_dun01" || map === "lhz_dun01_arena";
 }
 
 export function canPyramidMeleeHit(game, enemy, target) {

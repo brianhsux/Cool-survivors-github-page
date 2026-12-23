@@ -837,3 +837,23 @@ body:has(#wb-hud) #announce { top: auto; bottom: 24%; font-size: var(--fs-xl); }
 .festival-window.xmas .fe-splash {
   background: url(assets/stages/xmas.jpg) 50% 40% / cover no-repeat, #5d7ea8;
 }
+
+/* 章節說明列：章名、徽章等級與套卡進度。 */
+#stg-chapter:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 8px;
+  align-items: baseline;
+  padding: 4px 6px;
+  border: 1px solid var(--ro-blue-2);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .55);
+  font-size: var(--fs-sm, 12px);
+  line-height: 1.35;
+}
+#stg-chapter small { flex-basis: 100%; }
+/* 五個章節放不進裝備分數旁邊，換行後平分寬度。 */
+#stages .stg-toolbar { flex-wrap: wrap; }
+#stg-gs { white-space: nowrap; }
+#stg-pages:not([hidden]) { flex: 1 1 100%; }
+#stg-pages .ro-btn { flex: 1 1 0; padding-inline: 2px; }

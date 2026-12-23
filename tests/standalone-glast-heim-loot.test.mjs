@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import * as ngPlus from "../ro-survivors-frontend-2026-12-02/standalone-ng-plus.js";
+import { ngEliteLoot } from "../ro-survivors-frontend-2026-12-02/standalone-ng-rules.js";
 
 const gameRoot = new URL("../ro-survivors-frontend-2026-12-02/", import.meta.url);
 const main = readFileSync(new URL("build/main-B5fPZH1M.js", gameRoot), "utf8");
@@ -11,7 +12,7 @@ const challengeKeys = ["bossUp", "revenge", "totem", "caster"];
 let random = () => 0, draws = 0;
 const scope = vm.createContext({
   ge: () => { draws++; return random(); },
-  ngQuality$: ngPlus.ngQuality, ngLoot$: ngPlus.ngLoot, ngLevel$: ngPlus.ngLevel,
+  ngQuality$: ngPlus.ngQuality, ngLoot$: ngPlus.ngLoot, ngLevel$: ngPlus.ngLevel, ngEliteLoot$: ngEliteLoot,
   Yv() {}, Br: challengeKeys.map(key => ({ key })), hh: [1, 2, 3],
 });
 const from = main.indexOf("rollT3GearQuality(minimum){");

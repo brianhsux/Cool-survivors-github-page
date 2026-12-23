@@ -11,6 +11,8 @@ import {
 } from "../standalone-shadow-prontera.js";
 import { QUEEN_NEST_MONSTERS, QUEEN_NEST_TRANSLATIONS, QUEEN_NEST_GEAR_DROPS } from "../standalone-queen-nest.js";
 import { DOJO_MONSTERS, DOJO_TRANSLATIONS, DOJO_GEAR_DROPS } from "../standalone-dojo.js";
+import { CHAPTER_MONSTERS, CHAPTER_TRANSLATIONS, CHAPTER_GEAR_DROPS } from "../standalone-chapters.js";
+import { NG_RULES_TRANSLATIONS } from "../standalone-ng-rules.js";
 
 export const builtins = [
   {
@@ -40,4 +42,7 @@ export const builtins = [
   { id: "queen-nest", apiVersion: 1, monsters: QUEEN_NEST_MONSTERS, translations: QUEEN_NEST_TRANSLATIONS, gearDrops: QUEEN_NEST_GEAR_DROPS },
   // 轉生關卡：武陵道院。
   { id: "wuling-dojo", apiVersion: 1, monsters: DOJO_MONSTERS, translations: DOJO_TRANSLATIONS, gearDrops: DOJO_GEAR_DROPS },
+  // 第 3～5 章的新關卡，與第 2～6 週目的規則文字。
+  { id: "chapters", apiVersion: 1, monsters: CHAPTER_MONSTERS, translations: CHAPTER_TRANSLATIONS, gearDrops: CHAPTER_GEAR_DROPS },
+  { id: "cycle-rules", apiVersion: 1, monsters: [], translations: NG_RULES_TRANSLATIONS },
 ];

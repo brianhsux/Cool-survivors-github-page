@@ -5,6 +5,7 @@ import vm from "node:vm";
 import { restoreBossFury } from "../ro-survivors-frontend-2026-12-02/standalone-boss-fury.js";
 import { restorePyramidCombat } from "../ro-survivors-frontend-2026-12-02/standalone-stage-state.js";
 import { PYRAMID_MONSTERS, PYRAMID_WAVES } from "../ro-survivors-frontend-2026-12-02/standalone-pyramid.js";
+import { ngCompanion } from "../ro-survivors-frontend-2026-12-02/standalone-ng-rules.js";
 
 const root = new URL("../ro-survivors-frontend-2026-12-02/", import.meta.url);
 const main = readFileSync(new URL("build/main-B5fPZH1M.js", root), "utf8");
@@ -33,6 +34,7 @@ function fixture({ stage = "pyramid", mobDmg = 1, t3Boss = false } = {}) {
       }
     },
   };
+  context.ngCompanion$ ??= ngCompanion;
   vm.createContext(context);
   for (const definition of PYRAMID_MONSTERS) context.Q(definition);
   for (const id of ["ghostring", "deviling", "osiris", "zombie", "skeleton", "familiar", "orc_skeleton", "drainliar", "skel_soldier", "whisper", "skel_archer", "baby_desert_wolf"]) {

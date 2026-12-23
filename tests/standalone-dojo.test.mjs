@@ -18,7 +18,7 @@ const byId = new Map(monsters.map(mob => [mob.id, mob]));
 test("the dojo opens after three rebirths and the queen's lair", () => {
   assert.equal(stageRebirthOk({ rebirths: 2 }, entry), false);
   assert.equal(stageRebirthOk({ rebirths: 3 }, entry), true);
-  assert.ok(main.includes("{...DOJO_ENTRY,after:QUEEN_NEST_ID,...sn(DOJO_ID)}];"));
+  assert.ok(main.includes("{...DOJO_ENTRY,after:QUEEN_NEST_ID,...sn(DOJO_ID)},"));
   assert.ok(existsSync(new URL(`assets/stages/${ID}.jpg`, root)));
   assert.ok(!PARTY_STAGES.includes(ID));
 });
