@@ -126,3 +126,21 @@ test("the saved difficulty keeps the cycle only for solo runs", () => {
   assert.equal("ng" in Sn({ ng: 4, easy: 1 }, true), false);
   assert.equal("ng" in Sn({}, true), false);
 });
+
+test("a revive card revives once per star and gains max HP with every fusion", () => {
+  const maxHp = value => ({ apply: (s, n) => { s.maxHpPct += value * n; }, text: String });
+  const cards = { 4144: { id: 4144, bonuses: [{ apply: (s, n) => { s.revives += Math.round(n); }, text: String, group: { id: 1, value: 1 } }] } };
+  registerNgCards(cards, [4144], maxHp);
+  const read = (cycle, plus) => {
+    const s = { revives: 0, maxHpPct: 0 };
+    for (const b of cards[ngCardId(4144, cycle, plus)].bonuses) b.apply(s, 1);
+    return [s.revives, Math.round(s.maxHpPct * 100)];
+  };
+  for (const cycle of [1, 2, 3, 4, 5, 6]) for (const plus of [0, 1, 2, 3]) {
+    assert.deepEqual(read(cycle, plus), [cycle, plus * 10]);
+  }
+  // 不設上限：兩張 ★6 +3 直接相加。
+  const both = { revives: 0, maxHpPct: 0 };
+  for (let i = 0; i < 2; i++) for (const b of cards[ngCardId(4144, 6, 3)].bonuses) b.apply(both, 1);
+  assert.deepEqual([both.revives, Math.round(both.maxHpPct * 100)], [12, 60]);
+});

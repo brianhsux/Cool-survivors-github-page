@@ -26,6 +26,10 @@ export const NG_PLUS = Object.freeze({
 // 合成：同名、同星數的卡片。每升一級多用 6 張 +0 的同款卡，+1／+2／+3 為 2／3／4 倍。
 export const CARD_FUSE = Object.freeze({ cost: 6, max: 3 });
 
+// 復活卡：復活次數等於星數（★6 為 6 次），合成不加次數，每 +1 改加 10% 最大 HP。
+// 不設每局上限：多張卡片、天賦與道具的次數直接相加。
+const REVIVE_HP = .1;
+
 const clamp = value => {
   const ng = Number(value);
   return Number.isInteger(ng) && ng > 1 ? Math.min(ng, NG_PLUS.max) : 1;
@@ -114,9 +118,16 @@ function statAt(value, ng) {
 // 縮短異常狀態最多 100%；免傷與大幅減傷不能疊到無敵。
 const EFFECT_CAPS = { silenceResist: 1, nightmareSlowResist: 1, mayaCounter: .5, xmasIceGuard: .5, clockGuard: .75 };
 
-function strongerBonus(bonus, ng, plus) {
+const powered = (bonus, power) => ({
+  apply: (stats, n) => bonus.apply(stats, n * power),
+  text: n => bonus.text(n * power),
+  ...bonus.group ? { group: { ...bonus.group, value: bonus.group.value * power } } : {},
+});
+
+// maxHp(比例)：產生一條「最大 HP +%」效果，由卡片資料那邊提供。
+function strongerBonus(bonus, ng, plus, maxHp) {
   // 卡片的代價（負值、多受傷害）不跟著放大。
-  const probe = { ext: {}, ...Object.fromEntries(STATS.map(id => [id, 0])) };
+  const probe = { ext: {}, revives: 0, ...Object.fromEntries(STATS.map(id => [id, 0])) };
   bonus.apply(probe, 1);
   const raised = STATS.filter(id => probe[id]), stat = probe[raised[0]];
   let cardPower = ngCardPower(ng);
@@ -125,21 +136,21 @@ function strongerBonus(bonus, ng, plus) {
   for (const [key, cap] of Object.entries(EFFECT_CAPS)) {
     if (probe.ext[key] > 0) cardPower = Math.min(cardPower, cap / probe.ext[key]);
   }
+  if (probe.revives > 0) {
+    const revive = powered(bonus, ng);
+    return plus ? [revive, maxHp(Number((REVIVE_HP * plus).toFixed(2)))] : [revive];
+  }
   const power = bonus.group?.value < 0 || probe.ext.extraDamageTaken ? 1 : cardPower;
-  return {
-    apply: (stats, n) => bonus.apply(stats, n * power),
-    text: n => bonus.text(n * power),
-    ...bonus.group ? { group: { ...bonus.group, value: bonus.group.value * power } } : {},
-  };
+  return [powered(bonus, power)];
 }
 
-export function registerNgCards(cards, dropIds) {
+export function registerNgCards(cards, dropIds, maxHp) {
   for (const id of new Set(dropIds)) {
     const base = cards[id];
     // 不可列舉：只能從週目或合成取得，不會混進以全部卡片為範圍的清單。
     for (let plus = 0; plus <= CARD_FUSE.max; plus++) for (let ng = 1; ng <= NG_PLUS.max; ng++) {
       const up = ngCardId(id, ng, plus);
-      if (up !== id) Object.defineProperty(cards, up, { value: { ...base, id: up, bonuses: base.bonuses.map(b => strongerBonus(b, ng, plus)) } });
+      if (up !== id) Object.defineProperty(cards, up, { value: { ...base, id: up, bonuses: base.bonuses.flatMap(b => strongerBonus(b, ng, plus, maxHp)) } });
     }
   }
 }

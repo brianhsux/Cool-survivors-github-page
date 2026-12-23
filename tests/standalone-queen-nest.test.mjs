@@ -52,7 +52,7 @@ test("the queen's card is only a cycle prize, and the lair's bosses stay out of 
   const cards = readFileSync(new URL("build/soul_linker-JI7_ZzFw.js", root), "utf8");
   assert.equal(byId.get("nest_maya").prizeCard, QUEEN_NEST_PRIZE_CARD);
   assert.ok(cards.includes(`de(${QUEEN_NEST_PRIZE_CARD}, "maya"`));
-  assert.ok(cards.includes("registerNgCards(Df,[...Object.values(Dr),QUEEN_NEST_PRIZE_CARD])"));
+  assert.ok(cards.includes("registerNgCards(Df,[...Object.values(Dr),QUEEN_NEST_PRIZE_CARD],Cs)"));
   // 競技場的王名單在登記轉生關卡之前就已算好。
   assert.ok(cards.indexOf("Ub=[") < cards.indexOf("u1[QUEEN_NEST_ID]="));
   assert.ok(cards.indexOf("Ub=[") < cards.indexOf("u1[SHADOW_PRONTERA_ID]="));
